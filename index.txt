@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derivatives in Agro-Product Processing</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <header class="bg-emerald-700 text-white py-6 px-4 shadow-md">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="bg-emerald-900 text-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-sm uppercase tracking-wider">Agro Product Technology (SFP)</span>
+                <h1 class="text-2xl sm:text-3xl font-bold mt-1">Calculus in Food Processing Rates</h1>
+            </div>
+            <div class="text-right sm:text-right text-sm text-emerald-100">
+                <p>Interactive Learning Application</p>
+                <p class="font-mono text-xs opacity-75">Topic: Derivatives $f'(x)$</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto p-4 sm:p-6 my-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="lg:col-span-1 space-y-6">
+            <div class="bg-white p-5 rounded-xl shadow-xs border border-gray-100">
+                <h2 class="text-lg font-bold text-emerald-800 mb-2">The Bioscience Problem</h2>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    During the commercial production of <strong>Malaysian Cavendish Banana Flour</strong>, sliced bananas undergo hot-air dehydration. Monitoring the <strong>Moisture Content (%)</strong> over time is vital to prevent case-hardening and optimize energy efficiency. 
+                </p>
+                <p class="text-xs text-gray-400 mt-2 italic">
+                    Data baseline adapted from: <em>MARDI Food Technology Research Centre / Malaysian Journal of Mathematical Sciences (Kinetic Modeling of Thin Layer Drying of Fruits)</em>.
+                </p>
+            </div>
+
+            <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-100">
+                <h3 class="text-sm font-bold text-emerald-900 uppercase tracking-wider mb-3">Mathematical Modeling</h3>
+                
+                <div class="mb-4">
+                    <span class="text-xs font-medium text-emerald-700 block">Moisture Content Function $f(x)$:</span>
+                    <div class="bg-white p-2.5 rounded-md border border-emerald-200 font-mono text-sm text-center font-bold text-emerald-900">
+                        f(x) = 75 &middot; e<sup>-0.15x</sup> + 5
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-1">Where $x$ = drying time (hours), $f(x)$ = Moisture % (approaching equilibrium at 5%).</p>
+                </div>
+
+                <div>
+                    <span class="text-xs font-medium text-emerald-700 block">Rate of Change / Derivative $f'(x)$:</span>
+                    <div class="bg-white p-2.5 rounded-md border border-emerald-200 font-mono text-sm text-center font-bold text-red-700">
+                        f'(x) = -11.25 &middot; e<sup>-0.15x</sup>
+                    </div>
+                    <p class="text-[11px] text-gray-500 mt-1">Calculates the instantaneous rate of drying (% moisture loss per hour) at exactly hour $x$.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-4">
+            <div class="bg-white p-4 rounded-xl shadow-xs border border-gray-100">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="text-base font-bold text-gray-700">Banana Dehydration Drying Curve</h3>
+                    <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-sm font-medium">Click any point on the line</span>
+                </div>
+                <div class="relative h-[320px] w-full">
+                    <canvas id="dryingChart"></canvas>
+                </div>
+            </div>
+
+            <div id="calc-display" class="bg-slate-900 text-white p-5 rounded-xl shadow-md border-l-4 border-amber-500 transition-all duration-300">
+                <div id="prompt-message" class="text-center py-4 text-slate-400 text-sm">
+                    💡 <span class="animate-pulse">Click on the line chart above</span> to trigger the Calculus Engine and calculate the real-time derivative $f'(x)$.
+                </div>
+                <div id="result-content" class="hidden">
+                    <div class="grid grid-cols-2 gap-4 border-b border-slate-800 pb-3 mb-3">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block uppercase font-semibold tracking-wider">Selected Time ($x$)</span>
+                            <span id="out-time" class="text-xl font-bold text-amber-400">0 hours</span>
+                        </div>
+                        <div>
+                            <span class="text-[11px] text-slate-400 block uppercase font-semibold tracking-wider">Moisture Content ($f(x)$)</span>
+                            <span id="out-moisture" class="text-xl font-bold text-emerald-400">0%</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <span class="text-[11px] text-slate-400 block uppercase font-semibold tracking-wider">Instantaneous Derivative Value ($f'(x)$)</span>
+                        <span id="out-derivative" class="text-lg font-mono font-bold text-red-400">
